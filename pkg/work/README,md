@@ -1,0 +1,7 @@
+# Work
+
+1. task提交 panic 不支持回滚 （总数）
+
+2. task提交 panic 支持回滚 支持自关闭
+
+3. task提交 panic 支持回滚 不需要自关闭 （总数）

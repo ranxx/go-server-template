@@ -1,0 +1,17 @@
+{
+  "email": {
+    "enabled": true,
+    "email_domains": [
+      "@gmail.com"
+    ]
+  },
+  "state": {
+    "enabled": true,
+    "allowed_states": [
+      "AK",
+      "AZ",
+      "CA"
+    ]
+  },
+  "new_user_days": 0
+}

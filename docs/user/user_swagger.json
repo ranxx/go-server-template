@@ -1,0 +1,2564 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "这是jellyfish-core文档，用户端的 BasePath `/api/v1`",
+        "title": "jellyfish doc",
+        "contact": {
+            "name": "axing"
+        },
+        "version": "1.0"
+    },
+    "host": "localhost:12350",
+    "basePath": "/api/v1",
+    "paths": {
+        "/activities": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "获取活动列表",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "activity"
+                ],
+                "summary": "获取活动列表",
+                "parameters": [
+                    {
+                        "enum": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7
+                        ],
+                        "type": "integer",
+                        "format": "int64",
+                        "x-enum-comments": {
+                            "GameTypeBombBunny": "7 - 炸弹兔",
+                            "GameTypeCoin": "4 - 猜硬币游戏",
+                            "GameTypePoker": "5 - 德州扑克",
+                            "GameTypeSanXiao": "1 - 三消游戏",
+                            "GameTypeTimberman": "6 - 伐木游戏",
+                            "GameTypeTurnTable": "2 - 转盘游戏",
+                            "GameTypeTurnTableSingle": "3 - 单人转盘游戏",
+                            "GameTypeUnknown": "0 - 未知类型"
+                        },
+                        "x-enum-descriptions": [
+                            "0 - 未知类型",
+                            "1 - 三消游戏",
+                            "2 - 转盘游戏",
+                            "3 - 单人转盘游戏",
+                            "4 - 猜硬币游戏",
+                            "5 - 德州扑克",
+                            "6 - 伐木游戏",
+                            "7 - 炸弹兔"
+                        ],
+                        "x-enum-varnames": [
+                            "GameTypeUnknown",
+                            "GameTypeSanXiao",
+                            "GameTypeTurnTable",
+                            "GameTypeTurnTableSingle",
+                            "GameTypeCoin",
+                            "GameTypePoker",
+                            "GameTypeTimberman",
+                            "GameTypeBombBunny"
+                        ],
+                        "description": "游戏类型",
+                        "name": "game_type",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "页码",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "每页数量",
+                        "name": "page_size",
+                        "in": "query"
+                    },
+                    {
+                        "enum": [
+                            "account-created",
+                            "wallet-airdrop",
+                            "game",
+                            "bomb-create",
+                            "bomb-grab",
+                            "auction-bid"
+                        ],
+                        "type": "string",
+                        "x-enum-comments": {
+                            "ActivityAccountCreated": "账号创建",
+                            "ActivityTypeAuctionBid": "竞拍活动",
+                            "ActivityTypeBombCreate": "创建炸弹",
+                            "ActivityTypeBombGrab": "炸弹抢夺",
+                            "ActivityTypeGame": "游戏",
+                            "ActivityWalletAirdrop": "钱包空投"
+                        },
+                        "x-enum-descriptions": [
+                            "账号创建",
+                            "钱包空投",
+                            "游戏",
+                            "创建炸弹",
+                            "炸弹抢夺",
+                            "竞拍活动"
+                        ],
+                        "x-enum-varnames": [
+                            "ActivityAccountCreated",
+                            "ActivityWalletAirdrop",
+                            "ActivityTypeGame",
+                            "ActivityTypeBombCreate",
+                            "ActivityTypeBombGrab",
+                            "ActivityTypeAuctionBid"
+                        ],
+                        "description": "活动类型",
+                        "name": "type",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.ActivityListResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/bombs": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "根据ID获取炸弹详情",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bombs"
+                ],
+                "summary": "获取炸弹信息",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "炸弹游戏Hash id",
+                        "name": "hash",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "炸弹游戏ID",
+                        "name": "id",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.BombGetResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "创建炸弹红包",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bombs"
+                ],
+                "summary": "创建炸弹",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.BombCreateRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.BombCreateResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/bombs/grab": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "参与抢炸弹红包",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bombs"
+                ],
+                "summary": "抢炸弹",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.BombGrabRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.BombGrabResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/bombs/result": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "根据ID获取炸弹详情",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "bombs"
+                ],
+                "summary": "获取炸弹信息",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "炸弹游戏ID",
+                        "name": "id",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "minimum": 0,
+                        "type": "integer",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "size",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.BombResultResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/common/avatar": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "获取头像列表",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "common"
+                ],
+                "summary": "获取头像列表",
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.CommonAvatarListResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/device/live": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "向用户发送 Apple Live Activities 推送通知",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "device"
+                ],
+                "summary": "推送 Live Activities",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.DevicePushLiveActivitiesRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "$ref": "#/definitions/errors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/device/push": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "向用户发送 Apple 锁屏推送通知",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "device"
+                ],
+                "summary": "推送锁屏通知",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.DevicePushNotificationRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "$ref": "#/definitions/errors.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/device/register": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "用户设备令牌注册",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "device"
+                ],
+                "summary": "设备注册",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.DeviceRegisterRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.DeviceRegisterResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/game/bombbunny/config": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "获取炸弹兔配置",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "game/bombbunny"
+                ],
+                "summary": "获取炸弹兔配置",
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.GameBombBunnyConfigResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/game/bombbunny/result": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "提交炸弹兔结果",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "game/bombbunny"
+                ],
+                "summary": "提交炸弹兔结果",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.GameBombBunnyResultRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.GameBombBunnyResultResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/game/bombbunny/start": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "开始炸弹兔游戏",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "game/bombbunny"
+                ],
+                "summary": "开始炸弹兔游戏",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.GameBombBunnyRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.GameBombBunnyResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/game/coin/flip": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "猜硬币",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "game/coin"
+                ],
+                "summary": "猜硬币",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.GameCoinFlipRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.GameCoinFlipResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/game/coin/summery": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "游戏总结",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "game/coin"
+                ],
+                "summary": "游戏总结",
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.GameSummeryResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/game/history": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "游戏记录",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "game"
+                ],
+                "summary": "游戏记录",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "name": "size",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.GameHistoryResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/storage/upload": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "文件上传",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "storage"
+                ],
+                "summary": "文件上传",
+                "parameters": [
+                    {
+                        "type": "file",
+                        "description": "上传文件",
+                        "name": "file",
+                        "in": "formData",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "文件类型 avatar/等",
+                        "name": "type",
+                        "in": "formData",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.StorageUploadResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users": {
+            "delete": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "删除用户",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "删除用户",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UserDeleteRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserDeleteResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users/avatar": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "修改用户头像",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "修改用户头像",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UserAvatarRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserAvatarResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users/invite": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "绑定邀请关系",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "绑定邀请关系",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UserInviteRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserInviteResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users/login": {
+            "post": {
+                "description": "用户登录",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "用户登录",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UserLoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserLoginResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users/name": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "修改handle id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "修改handle id",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UserNameRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserNameResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users/name/exist": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "handle id是否存在",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "handle id是否存在",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UserNameExistRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserNameExistResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users/nickname": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "修改用户昵称",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "修改用户昵称",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.UserNickNameRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserNickNameResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users/profile": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "获取用户信息",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "获取用户信息",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "查别人的资料时需要传用户名",
+                        "name": "name",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserGetProfileResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/users/search": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "精确搜索用户",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "精确搜索用户",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "name": "keyword",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.UserSearchResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/wallets": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "钱包列表",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "wallet"
+                ],
+                "summary": "钱包列表",
+                "parameters": [
+                    {
+                        "enum": [
+                            "ethereum",
+                            "sepolia",
+                            "megaeth",
+                            "base",
+                            "megaeth"
+                        ],
+                        "type": "string",
+                        "x-enum-varnames": [
+                            "ChainTypeEthereum",
+                            "ChainTypeSepolia",
+                            "ChainTypeMegaeth",
+                            "ChainTypeBase",
+                            "ChainTypeDefault"
+                        ],
+                        "name": "chain_type",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.WalletListResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "description": "钱包创建",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "wallet"
+                ],
+                "summary": "钱包创建",
+                "parameters": [
+                    {
+                        "description": "请求参数",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/types.WalletCreateRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功返回",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/errors.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/types.WalletCreateResponse"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "constants.ActivityType": {
+            "type": "string",
+            "enum": [
+                "account-created",
+                "wallet-airdrop",
+                "game",
+                "bomb-create",
+                "bomb-grab",
+                "auction-bid"
+            ],
+            "x-enum-comments": {
+                "ActivityAccountCreated": "账号创建",
+                "ActivityTypeAuctionBid": "竞拍活动",
+                "ActivityTypeBombCreate": "创建炸弹",
+                "ActivityTypeBombGrab": "炸弹抢夺",
+                "ActivityTypeGame": "游戏",
+                "ActivityWalletAirdrop": "钱包空投"
+            },
+            "x-enum-descriptions": [
+                "账号创建",
+                "钱包空投",
+                "游戏",
+                "创建炸弹",
+                "炸弹抢夺",
+                "竞拍活动"
+            ],
+            "x-enum-varnames": [
+                "ActivityAccountCreated",
+                "ActivityWalletAirdrop",
+                "ActivityTypeGame",
+                "ActivityTypeBombCreate",
+                "ActivityTypeBombGrab",
+                "ActivityTypeAuctionBid"
+            ]
+        },
+        "constants.ChainType": {
+            "type": "string",
+            "enum": [
+                "ethereum",
+                "sepolia",
+                "megaeth",
+                "base",
+                "megaeth"
+            ],
+            "x-enum-varnames": [
+                "ChainTypeEthereum",
+                "ChainTypeSepolia",
+                "ChainTypeMegaeth",
+                "ChainTypeBase",
+                "ChainTypeDefault"
+            ]
+        },
+        "constants.CoinType": {
+            "type": "string",
+            "enum": [
+                "USDM",
+                "USDT",
+                "USDC"
+            ],
+            "x-enum-varnames": [
+                "CoinTypeUSDM",
+                "CoinTypeUSDT",
+                "CoinTypeUSDC"
+            ]
+        },
+        "constants.GameStatus": {
+            "type": "integer",
+            "format": "int64",
+            "enum": [
+                0,
+                1,
+                2
+            ],
+            "x-enum-comments": {
+                "GameStatusDefault": "0 - 默认状态",
+                "GameStatusEnded": "2 - 游戏结束",
+                "GameStatusInProgress": "1 - 游戏进行中"
+            },
+            "x-enum-descriptions": [
+                "0 - 默认状态",
+                "1 - 游戏进行中",
+                "2 - 游戏结束"
+            ],
+            "x-enum-varnames": [
+                "GameStatusDefault",
+                "GameStatusInProgress",
+                "GameStatusEnded"
+            ]
+        },
+        "constants.GameType": {
+            "type": "integer",
+            "format": "int64",
+            "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ],
+            "x-enum-comments": {
+                "GameTypeBombBunny": "7 - 炸弹兔",
+                "GameTypeCoin": "4 - 猜硬币游戏",
+                "GameTypePoker": "5 - 德州扑克",
+                "GameTypeSanXiao": "1 - 三消游戏",
+                "GameTypeTimberman": "6 - 伐木游戏",
+                "GameTypeTurnTable": "2 - 转盘游戏",
+                "GameTypeTurnTableSingle": "3 - 单人转盘游戏",
+                "GameTypeUnknown": "0 - 未知类型"
+            },
+            "x-enum-descriptions": [
+                "0 - 未知类型",
+                "1 - 三消游戏",
+                "2 - 转盘游戏",
+                "3 - 单人转盘游戏",
+                "4 - 猜硬币游戏",
+                "5 - 德州扑克",
+                "6 - 伐木游戏",
+                "7 - 炸弹兔"
+            ],
+            "x-enum-varnames": [
+                "GameTypeUnknown",
+                "GameTypeSanXiao",
+                "GameTypeTurnTable",
+                "GameTypeTurnTableSingle",
+                "GameTypeCoin",
+                "GameTypePoker",
+                "GameTypeTimberman",
+                "GameTypeBombBunny"
+            ]
+        },
+        "constants.Item": {
+            "type": "integer",
+            "format": "int64",
+            "enum": [
+                0,
+                1
+            ],
+            "x-enum-comments": {
+                "ItemDiamond": "1 - 钻石 Diamond",
+                "ItemUnknown": "0 - 未知"
+            },
+            "x-enum-descriptions": [
+                "0 - 未知",
+                "1 - 钻石 Diamond"
+            ],
+            "x-enum-varnames": [
+                "ItemUnknown",
+                "ItemDiamond"
+            ]
+        },
+        "constants.PayType": {
+            "type": "integer",
+            "format": "int64",
+            "enum": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "x-enum-varnames": [
+                "PayTypeUnknown",
+                "PayTypeCrypto",
+                "PayTypeApple",
+                "PayTypeSystem"
+            ]
+        },
+        "constants.UserType": {
+            "type": "integer",
+            "format": "int64",
+            "enum": [
+                0,
+                1,
+                2,
+                4,
+                8
+            ],
+            "x-enum-comments": {
+                "UserTypeAdmin": "4-admin",
+                "UserTypeDefault": "0-default",
+                "UserTypeRobot": "2-robot",
+                "UserTypeSuper": "8-super",
+                "UserTypeUser": "1-user"
+            },
+            "x-enum-descriptions": [
+                "0-default",
+                "1-user",
+                "2-robot",
+                "4-admin",
+                "8-super"
+            ],
+            "x-enum-varnames": [
+                "UserTypeDefault",
+                "UserTypeUser",
+                "UserTypeRobot",
+                "UserTypeAdmin",
+                "UserTypeSuper"
+            ]
+        },
+        "errors.Response": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer"
+                },
+                "data": {},
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.Extra": {
+            "type": "object",
+            "additionalProperties": {}
+        },
+        "models.GameExtra": {
+            "type": "object",
+            "properties": {
+                "match": {
+                    "description": "是否为匹配模式",
+                    "type": "boolean"
+                }
+            }
+        },
+        "models.Item": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "description": "创建时间",
+                    "type": "integer"
+                },
+                "expired_at": {
+                    "description": "过期时间",
+                    "type": "integer"
+                },
+                "id": {
+                    "description": "道具id",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/constants.Item"
+                        }
+                    ]
+                },
+                "total": {
+                    "description": "数量",
+                    "type": "number"
+                }
+            }
+        },
+        "models.Items": {
+            "type": "object",
+            "additionalProperties": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/definitions/models.Item"
+                }
+            }
+        },
+        "models.UserSimple": {
+            "type": "object",
+            "properties": {
+                "avatar": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.Activity": {
+            "type": "object",
+            "properties": {
+                "balance": {
+                    "description": "金额（如果有）",
+                    "type": "number"
+                },
+                "created_at": {
+                    "description": "创建时间 Unix 时间戳（秒）",
+                    "type": "integer"
+                },
+                "game_type": {
+                    "description": "游戏类型（如果有）",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/constants.GameType"
+                        }
+                    ]
+                },
+                "id": {
+                    "description": "活动ID",
+                    "type": "integer"
+                },
+                "item_id": {
+                    "description": "物品ID",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/constants.Item"
+                        }
+                    ]
+                },
+                "score": {
+                    "description": "积分（如果有）",
+                    "type": "integer"
+                },
+                "type": {
+                    "description": "活动类型",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/constants.ActivityType"
+                        }
+                    ]
+                },
+                "user_id": {
+                    "description": "用户ID",
+                    "type": "string"
+                }
+            }
+        },
+        "types.ActivityListResponse": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "description": "活动列表",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/types.Activity"
+                    }
+                },
+                "total": {
+                    "description": "总记录数",
+                    "type": "integer"
+                }
+            }
+        },
+        "types.BalanceItem": {
+            "type": "object",
+            "properties": {
+                "asset": {
+                    "description": "coin type",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/constants.CoinType"
+                        }
+                    ]
+                },
+                "chain": {
+                    "$ref": "#/definitions/constants.ChainType"
+                },
+                "display_values": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "types.Bomb": {
+            "type": "object",
+            "properties": {
+                "activity_id": {
+                    "type": "integer"
+                },
+                "amount": {
+                    "type": "number"
+                },
+                "chain_type": {
+                    "$ref": "#/definitions/constants.ChainType"
+                },
+                "coin_type": {
+                    "$ref": "#/definitions/constants.CoinType"
+                },
+                "created_at": {
+                    "description": "创建时间 Unix 时间戳（秒）",
+                    "type": "integer"
+                },
+                "game_type": {
+                    "$ref": "#/definitions/constants.GameType"
+                },
+                "grab": {
+                    "description": "已抢人数",
+                    "type": "integer"
+                },
+                "hash_id": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "link": {
+                    "type": "string"
+                },
+                "pay": {
+                    "type": "number"
+                },
+                "pay_type": {
+                    "description": "支付类型",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/constants.PayType"
+                        }
+                    ]
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "tx_id": {
+                    "type": "string"
+                },
+                "user": {
+                    "description": "发布者信息",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.UserSimple"
+                        }
+                    ]
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.BombCreateRequest": {
+            "type": "object",
+            "required": [
+                "amount",
+                "game_type",
+                "total"
+            ],
+            "properties": {
+                "amount": {
+                    "description": "投掷金额",
+                    "type": "number"
+                },
+                "game_type": {
+                    "description": "游戏类型，默认 6-炸弹兔",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/constants.GameType"
+                        }
+                    ]
+                },
+                "total": {
+                    "description": "总人数",
+                    "type": "integer"
+                }
+            }
+        },
+        "types.BombCreateResponse": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "description": "炸弹游戏ID",
+                    "type": "string"
+                },
+                "link": {
+                    "description": "游戏链接",
+                    "type": "string"
+                }
+            }
+        },
+        "types.BombGetResponse": {
+            "type": "object",
+            "properties": {
+                "item": {
+                    "$ref": "#/definitions/types.Bomb"
+                },
+                "owner": {
+                    "description": "炸弹拥有者信息",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.UserSimple"
+                        }
+                    ]
+                }
+            }
+        },
+        "types.BombGrabRequest": {
+            "type": "object",
+            "required": [
+                "id"
+            ],
+            "properties": {
+                "id": {
+                    "description": "炸弹游戏ID",
+                    "type": "string"
+                }
+            }
+        },
+        "types.BombGrabResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "description": "中奖金额",
+                    "type": "number"
+                },
+                "success": {
+                    "description": "是否抢到炸弹",
+                    "type": "boolean"
+                },
+                "win": {
+                    "description": "是否中奖",
+                    "type": "boolean"
+                }
+            }
+        },
+        "types.BombResultItem": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "description": "玩家获得金额，未中奖为0",
+                    "type": "number"
+                },
+                "bomb_id": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "description": "参与时间戳",
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "user": {
+                    "$ref": "#/definitions/models.UserSimple"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "win": {
+                    "description": "是否赢得炸弹",
+                    "type": "boolean"
+                }
+            }
+        },
+        "types.BombResultResponse": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/types.BombResultItem"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "types.CommonAvatarListResponse": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "types.DevicePushLiveActivitiesRequest": {
+            "type": "object",
+            "required": [
+                "alert_body",
+                "alert_title",
+                "attributes",
+                "attributes_type",
+                "content_state",
+                "countdown",
+                "event"
+            ],
+            "properties": {
+                "alert_body": {
+                    "description": "Alert 内容",
+                    "type": "string"
+                },
+                "alert_title": {
+                    "description": "Alert 标题",
+                    "type": "string"
+                },
+                "attributes": {
+                    "description": "\"title\":        \"Transaction Recorded\",\n\t\t\"subtitle\":     \"New transaction on your card ending with \" + card,\n\t\t\"amount\":       100,\n\t\t\"actionButton\": \"View Details\",",
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "attributes_type": {
+                    "description": "Activity attributes 类型名称",
+                    "type": "string"
+                },
+                "content_state": {
+                    "description": "\"countdown\": 60",
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "countdown": {
+                    "description": "倒计时秒数",
+                    "type": "integer"
+                },
+                "dismissal_date": {
+                    "description": "结束时间（Unix 时间戳）",
+                    "type": "integer"
+                },
+                "event": {
+                    "description": "\"start\", \"update\", \"end\"",
+                    "type": "string"
+                },
+                "test": {
+                    "description": "是否推送到测试环境，默认生产环境",
+                    "type": "boolean"
+                }
+            }
+        },
+        "types.DevicePushNotificationRequest": {
+            "type": "object",
+            "required": [
+                "body",
+                "title"
+            ],
+            "properties": {
+                "badge": {
+                    "description": "0 表示不改变角标",
+                    "type": "integer"
+                },
+                "body": {
+                    "type": "string"
+                },
+                "data": {
+                    "description": "自定义数据",
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "sound": {
+                    "description": "\"default\" 或自定义声音文件名",
+                    "type": "string"
+                },
+                "subtitle": {
+                    "type": "string"
+                },
+                "test": {
+                    "description": "是否推送到测试环境，默认生产环境",
+                    "type": "boolean"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.DeviceRegisterRequest": {
+            "type": "object",
+            "required": [
+                "bundle_id",
+                "env"
+            ],
+            "properties": {
+                "activity_token": {
+                    "description": "Live Activities",
+                    "type": "string"
+                },
+                "bundle_id": {
+                    "type": "string"
+                },
+                "device_token": {
+                    "description": "普通推送",
+                    "type": "string"
+                },
+                "env": {
+                    "description": "dev or prod",
+                    "type": "string"
+                }
+            }
+        },
+        "types.DeviceRegisterResponse": {
+            "type": "object"
+        },
+        "types.GameBombBunnyConfigResponse": {
+            "type": "object",
+            "properties": {
+                "bomb_trajectory_time_max": {
+                    "description": "炸弹轨迹时长最大值，单位毫秒",
+                    "type": "integer"
+                },
+                "bomb_trajectory_time_min": {
+                    "description": "炸弹轨迹时长最小值，单位毫秒",
+                    "type": "integer"
+                },
+                "bot_reaction_time_max": {
+                    "description": "bot 反应时间范围，单位毫秒",
+                    "type": "integer"
+                },
+                "bot_reaction_time_min": {
+                    "description": "bot 反应时间范围，单位毫秒",
+                    "type": "integer"
+                },
+                "round1_duration_max": {
+                    "description": "第一轮最长时长，单位秒",
+                    "type": "integer"
+                },
+                "round1_duration_min": {
+                    "description": "第一轮最短时长，单位秒",
+                    "type": "integer"
+                },
+                "round2_duration_max": {
+                    "description": "第二轮最大时长，单位秒",
+                    "type": "integer"
+                },
+                "round2_duration_min": {
+                    "description": "第二轮最短时长，单位秒",
+                    "type": "integer"
+                }
+            }
+        },
+        "types.GameBombBunnyRequest": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "description": "bomb id",
+                    "type": "string"
+                }
+            }
+        },
+        "types.GameBombBunnyResponse": {
+            "type": "object",
+            "properties": {
+                "users": {
+                    "description": "对战用户信息列表",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.UserSimple"
+                    }
+                }
+            }
+        },
+        "types.GameBombBunnyResultRequest": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "description": "bomb id",
+                    "type": "string"
+                },
+                "win": {
+                    "description": "是否获胜",
+                    "type": "boolean"
+                }
+            }
+        },
+        "types.GameBombBunnyResultResponse": {
+            "type": "object"
+        },
+        "types.GameCoinFlipRequest": {
+            "type": "object",
+            "properties": {
+                "side": {
+                    "description": "玩家选择的硬币面 1 - 正面, 0 - 反面",
+                    "type": "integer"
+                }
+            }
+        },
+        "types.GameCoinFlipResponse": {
+            "type": "object",
+            "properties": {
+                "result": {
+                    "description": "硬币结果 1 - 正面, 0 - 反面",
+                    "type": "integer"
+                },
+                "side": {
+                    "description": "玩家选择的硬币面 1 - 正面, 0 - 反面",
+                    "type": "integer"
+                }
+            }
+        },
+        "types.GameHistoryItem": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "description": "创建时间 Unix 时间戳（秒）",
+                    "type": "integer"
+                },
+                "extra": {
+                    "$ref": "#/definitions/models.GameExtra"
+                },
+                "finish": {
+                    "type": "boolean"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "owner": {
+                    "$ref": "#/definitions/models.UserSimple"
+                },
+                "settle": {
+                    "description": "Settle 游戏结算数据，根据游戏类型(type)返回不同结构:\n- coin: models.GameCoin (抛硬币)\n- turntable_single: models.GameTurntableSingle (单人转盘)\n- turntable: models.GameTurntableV1 (多人转盘)\n- timberman: models.GameGameTypeTimberman (伐木游戏)",
+                    "type": "object"
+                },
+                "status": {
+                    "$ref": "#/definitions/constants.GameStatus"
+                },
+                "type": {
+                    "$ref": "#/definitions/constants.GameType"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "users": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.UserSimple"
+                    }
+                }
+            }
+        },
+        "types.GameHistoryResponse": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/types.GameHistoryItem"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "types.GameSummeryResponse": {
+            "type": "object",
+            "properties": {
+                "balance": {
+                    "type": "number"
+                }
+            }
+        },
+        "types.StorageUploadResponse": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "description": "文件访问 URL",
+                    "type": "string"
+                }
+            }
+        },
+        "types.User": {
+            "type": "object",
+            "properties": {
+                "avatar": {
+                    "description": "头像",
+                    "type": "string"
+                },
+                "created_at": {
+                    "description": "创建时间 Unix 时间戳（秒）",
+                    "type": "integer"
+                },
+                "email": {
+                    "description": "邮箱",
+                    "type": "string"
+                },
+                "extra": {
+                    "description": "额外信息",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.Extra"
+                        }
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "invite_code": {
+                    "description": "邀请码 唯一 不可修改",
+                    "type": "string"
+                },
+                "invite_total": {
+                    "description": "邀请人数",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "用户名 唯一 可修改",
+                    "type": "string"
+                },
+                "new_user": {
+                    "description": "是否为新用户",
+                    "type": "boolean"
+                },
+                "nick_name": {
+                    "description": "昵称",
+                    "type": "string"
+                },
+                "robot": {
+                    "description": "是否为机器人",
+                    "type": "boolean"
+                },
+                "type": {
+                    "description": "用户类型",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/constants.UserType"
+                        }
+                    ]
+                }
+            }
+        },
+        "types.UserAvatarRequest": {
+            "type": "object",
+            "required": [
+                "avatar"
+            ],
+            "properties": {
+                "avatar": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.UserAvatarResponse": {
+            "type": "object"
+        },
+        "types.UserDeleteRequest": {
+            "type": "object"
+        },
+        "types.UserDeleteResponse": {
+            "type": "object"
+        },
+        "types.UserGetProfileResponse": {
+            "type": "object",
+            "properties": {
+                "user": {
+                    "description": "用户信息",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/types.User"
+                        }
+                    ]
+                }
+            }
+        },
+        "types.UserInviteRequest": {
+            "type": "object",
+            "required": [
+                "invite_code"
+            ],
+            "properties": {
+                "invite_code": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.UserInviteResponse": {
+            "type": "object"
+        },
+        "types.UserLoginRequest": {
+            "type": "object"
+        },
+        "types.UserLoginResponse": {
+            "type": "object",
+            "properties": {
+                "first": {
+                    "description": "是否首次登录",
+                    "type": "boolean"
+                },
+                "token": {
+                    "description": "自己的 token",
+                    "type": "string"
+                },
+                "user": {
+                    "description": "用户信息",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/types.User"
+                        }
+                    ]
+                }
+            }
+        },
+        "types.UserNameExistRequest": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.UserNameExistResponse": {
+            "type": "object",
+            "properties": {
+                "exist": {
+                    "description": "是否存在",
+                    "type": "boolean"
+                }
+            }
+        },
+        "types.UserNameRequest": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.UserNameResponse": {
+            "type": "object",
+            "properties": {
+                "exist": {
+                    "description": "是否存在",
+                    "type": "boolean"
+                },
+                "recommend": {
+                    "description": "推荐用户名",
+                    "type": "string"
+                }
+            }
+        },
+        "types.UserNickNameRequest": {
+            "type": "object",
+            "required": [
+                "nick_name"
+            ],
+            "properties": {
+                "nick_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.UserNickNameResponse": {
+            "type": "object"
+        },
+        "types.UserSearchResponse": {
+            "type": "object",
+            "properties": {
+                "users": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.UserSimple"
+                    }
+                }
+            }
+        },
+        "types.Wallet": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "balances": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/types.BalanceItem"
+                    }
+                },
+                "can_airdrop": {
+                    "description": "是否可以领取空投",
+                    "type": "boolean"
+                },
+                "chain_type": {
+                    "$ref": "#/definitions/constants.ChainType"
+                },
+                "created_at": {
+                    "description": "创建时间 Unix 时间戳（秒）",
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "last_airdrop_at": {
+                    "description": "上一次领取空投时间",
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "number"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "types.WalletCreateRequest": {
+            "type": "object",
+            "required": [
+                "chain_type"
+            ],
+            "properties": {
+                "chain_type": {
+                    "$ref": "#/definitions/constants.ChainType"
+                }
+            }
+        },
+        "types.WalletCreateResponse": {
+            "type": "object",
+            "properties": {
+                "item": {
+                    "$ref": "#/definitions/types.Wallet"
+                }
+            }
+        },
+        "types.WalletListResponse": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "$ref": "#/definitions/models.Items"
+                },
+                "wallets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/types.Wallet"
+                    }
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

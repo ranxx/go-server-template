@@ -1,0 +1,1640 @@
+basePath: /api/v1
+definitions:
+  constants.ActivityType:
+    enum:
+    - account-created
+    - wallet-airdrop
+    - game
+    - bomb-create
+    - bomb-grab
+    - auction-bid
+    type: string
+    x-enum-comments:
+      ActivityAccountCreated: 账号创建
+      ActivityTypeAuctionBid: 竞拍活动
+      ActivityTypeBombCreate: 创建炸弹
+      ActivityTypeBombGrab: 炸弹抢夺
+      ActivityTypeGame: 游戏
+      ActivityWalletAirdrop: 钱包空投
+    x-enum-descriptions:
+    - 账号创建
+    - 钱包空投
+    - 游戏
+    - 创建炸弹
+    - 炸弹抢夺
+    - 竞拍活动
+    x-enum-varnames:
+    - ActivityAccountCreated
+    - ActivityWalletAirdrop
+    - ActivityTypeGame
+    - ActivityTypeBombCreate
+    - ActivityTypeBombGrab
+    - ActivityTypeAuctionBid
+  constants.ChainType:
+    enum:
+    - ethereum
+    - sepolia
+    - megaeth
+    - base
+    - megaeth
+    type: string
+    x-enum-varnames:
+    - ChainTypeEthereum
+    - ChainTypeSepolia
+    - ChainTypeMegaeth
+    - ChainTypeBase
+    - ChainTypeDefault
+  constants.CoinType:
+    enum:
+    - USDM
+    - USDT
+    - USDC
+    type: string
+    x-enum-varnames:
+    - CoinTypeUSDM
+    - CoinTypeUSDT
+    - CoinTypeUSDC
+  constants.GameStatus:
+    enum:
+    - 0
+    - 1
+    - 2
+    format: int64
+    type: integer
+    x-enum-comments:
+      GameStatusDefault: 0 - 默认状态
+      GameStatusEnded: 2 - 游戏结束
+      GameStatusInProgress: 1 - 游戏进行中
+    x-enum-descriptions:
+    - 0 - 默认状态
+    - 1 - 游戏进行中
+    - 2 - 游戏结束
+    x-enum-varnames:
+    - GameStatusDefault
+    - GameStatusInProgress
+    - GameStatusEnded
+  constants.GameType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    format: int64
+    type: integer
+    x-enum-comments:
+      GameTypeBombBunny: 7 - 炸弹兔
+      GameTypeCoin: 4 - 猜硬币游戏
+      GameTypePoker: 5 - 德州扑克
+      GameTypeSanXiao: 1 - 三消游戏
+      GameTypeTimberman: 6 - 伐木游戏
+      GameTypeTurnTable: 2 - 转盘游戏
+      GameTypeTurnTableSingle: 3 - 单人转盘游戏
+      GameTypeUnknown: 0 - 未知类型
+    x-enum-descriptions:
+    - 0 - 未知类型
+    - 1 - 三消游戏
+    - 2 - 转盘游戏
+    - 3 - 单人转盘游戏
+    - 4 - 猜硬币游戏
+    - 5 - 德州扑克
+    - 6 - 伐木游戏
+    - 7 - 炸弹兔
+    x-enum-varnames:
+    - GameTypeUnknown
+    - GameTypeSanXiao
+    - GameTypeTurnTable
+    - GameTypeTurnTableSingle
+    - GameTypeCoin
+    - GameTypePoker
+    - GameTypeTimberman
+    - GameTypeBombBunny
+  constants.Item:
+    enum:
+    - 0
+    - 1
+    format: int64
+    type: integer
+    x-enum-comments:
+      ItemDiamond: 1 - 钻石 Diamond
+      ItemUnknown: 0 - 未知
+    x-enum-descriptions:
+    - 0 - 未知
+    - 1 - 钻石 Diamond
+    x-enum-varnames:
+    - ItemUnknown
+    - ItemDiamond
+  constants.PayType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    format: int64
+    type: integer
+    x-enum-varnames:
+    - PayTypeUnknown
+    - PayTypeCrypto
+    - PayTypeApple
+    - PayTypeSystem
+  constants.UserType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 4
+    - 8
+    format: int64
+    type: integer
+    x-enum-comments:
+      UserTypeAdmin: 4-admin
+      UserTypeDefault: 0-default
+      UserTypeRobot: 2-robot
+      UserTypeSuper: 8-super
+      UserTypeUser: 1-user
+    x-enum-descriptions:
+    - 0-default
+    - 1-user
+    - 2-robot
+    - 4-admin
+    - 8-super
+    x-enum-varnames:
+    - UserTypeDefault
+    - UserTypeUser
+    - UserTypeRobot
+    - UserTypeAdmin
+    - UserTypeSuper
+  errors.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      message:
+        type: string
+    type: object
+  models.Extra:
+    additionalProperties: {}
+    type: object
+  models.GameExtra:
+    properties:
+      match:
+        description: 是否为匹配模式
+        type: boolean
+    type: object
+  models.Item:
+    properties:
+      created_at:
+        description: 创建时间
+        type: integer
+      expired_at:
+        description: 过期时间
+        type: integer
+      id:
+        allOf:
+        - $ref: '#/definitions/constants.Item'
+        description: 道具id
+      total:
+        description: 数量
+        type: number
+    type: object
+  models.Items:
+    additionalProperties:
+      items:
+        $ref: '#/definitions/models.Item'
+      type: array
+    type: object
+  models.UserSimple:
+    properties:
+      avatar:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  types.Activity:
+    properties:
+      balance:
+        description: 金额（如果有）
+        type: number
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      game_type:
+        allOf:
+        - $ref: '#/definitions/constants.GameType'
+        description: 游戏类型（如果有）
+      id:
+        description: 活动ID
+        type: integer
+      item_id:
+        allOf:
+        - $ref: '#/definitions/constants.Item'
+        description: 物品ID
+      score:
+        description: 积分（如果有）
+        type: integer
+      type:
+        allOf:
+        - $ref: '#/definitions/constants.ActivityType'
+        description: 活动类型
+      user_id:
+        description: 用户ID
+        type: string
+    type: object
+  types.ActivityListResponse:
+    properties:
+      items:
+        description: 活动列表
+        items:
+          $ref: '#/definitions/types.Activity'
+        type: array
+      total:
+        description: 总记录数
+        type: integer
+    type: object
+  types.BalanceItem:
+    properties:
+      asset:
+        allOf:
+        - $ref: '#/definitions/constants.CoinType'
+        description: coin type
+      chain:
+        $ref: '#/definitions/constants.ChainType'
+      display_values:
+        additionalProperties:
+          type: number
+        type: object
+    type: object
+  types.Bomb:
+    properties:
+      activity_id:
+        type: integer
+      amount:
+        type: number
+      chain_type:
+        $ref: '#/definitions/constants.ChainType'
+      coin_type:
+        $ref: '#/definitions/constants.CoinType'
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      game_type:
+        $ref: '#/definitions/constants.GameType'
+      grab:
+        description: 已抢人数
+        type: integer
+      hash_id:
+        type: string
+      id:
+        type: string
+      link:
+        type: string
+      pay:
+        type: number
+      pay_type:
+        allOf:
+        - $ref: '#/definitions/constants.PayType'
+        description: 支付类型
+      total:
+        type: integer
+      tx_id:
+        type: string
+      user:
+        allOf:
+        - $ref: '#/definitions/models.UserSimple'
+        description: 发布者信息
+      user_id:
+        type: string
+    type: object
+  types.BombCreateRequest:
+    properties:
+      amount:
+        description: 投掷金额
+        type: number
+      game_type:
+        allOf:
+        - $ref: '#/definitions/constants.GameType'
+        description: 游戏类型，默认 6-炸弹兔
+      total:
+        description: 总人数
+        type: integer
+    required:
+    - amount
+    - game_type
+    - total
+    type: object
+  types.BombCreateResponse:
+    properties:
+      id:
+        description: 炸弹游戏ID
+        type: string
+      link:
+        description: 游戏链接
+        type: string
+    type: object
+  types.BombGetResponse:
+    properties:
+      item:
+        $ref: '#/definitions/types.Bomb'
+      owner:
+        allOf:
+        - $ref: '#/definitions/models.UserSimple'
+        description: 炸弹拥有者信息
+    type: object
+  types.BombGrabRequest:
+    properties:
+      id:
+        description: 炸弹游戏ID
+        type: string
+    required:
+    - id
+    type: object
+  types.BombGrabResponse:
+    properties:
+      amount:
+        description: 中奖金额
+        type: number
+      success:
+        description: 是否抢到炸弹
+        type: boolean
+      win:
+        description: 是否中奖
+        type: boolean
+    type: object
+  types.BombResultItem:
+    properties:
+      amount:
+        description: 玩家获得金额，未中奖为0
+        type: number
+      bomb_id:
+        type: string
+      created_at:
+        description: 参与时间戳
+        type: integer
+      id:
+        type: string
+      user:
+        $ref: '#/definitions/models.UserSimple'
+      user_id:
+        type: string
+      win:
+        description: 是否赢得炸弹
+        type: boolean
+    type: object
+  types.BombResultResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/types.BombResultItem'
+        type: array
+      total:
+        type: integer
+    type: object
+  types.CommonAvatarListResponse:
+    properties:
+      items:
+        items:
+          type: string
+        type: array
+    type: object
+  types.DevicePushLiveActivitiesRequest:
+    properties:
+      alert_body:
+        description: Alert 内容
+        type: string
+      alert_title:
+        description: Alert 标题
+        type: string
+      attributes:
+        additionalProperties: true
+        description: "\"title\":        \"Transaction Recorded\",\n\t\t\"subtitle\":
+          \    \"New transaction on your card ending with \" + card,\n\t\t\"amount\":
+          \      100,\n\t\t\"actionButton\": \"View Details\","
+        type: object
+      attributes_type:
+        description: Activity attributes 类型名称
+        type: string
+      content_state:
+        additionalProperties: true
+        description: '"countdown": 60'
+        type: object
+      countdown:
+        description: 倒计时秒数
+        type: integer
+      dismissal_date:
+        description: 结束时间（Unix 时间戳）
+        type: integer
+      event:
+        description: '"start", "update", "end"'
+        type: string
+      test:
+        description: 是否推送到测试环境，默认生产环境
+        type: boolean
+    required:
+    - alert_body
+    - alert_title
+    - attributes
+    - attributes_type
+    - content_state
+    - countdown
+    - event
+    type: object
+  types.DevicePushNotificationRequest:
+    properties:
+      badge:
+        description: 0 表示不改变角标
+        type: integer
+      body:
+        type: string
+      data:
+        additionalProperties: true
+        description: 自定义数据
+        type: object
+      sound:
+        description: '"default" 或自定义声音文件名'
+        type: string
+      subtitle:
+        type: string
+      test:
+        description: 是否推送到测试环境，默认生产环境
+        type: boolean
+      title:
+        type: string
+    required:
+    - body
+    - title
+    type: object
+  types.DeviceRegisterRequest:
+    properties:
+      activity_token:
+        description: Live Activities
+        type: string
+      bundle_id:
+        type: string
+      device_token:
+        description: 普通推送
+        type: string
+      env:
+        description: dev or prod
+        type: string
+    required:
+    - bundle_id
+    - env
+    type: object
+  types.DeviceRegisterResponse:
+    type: object
+  types.GameBombBunnyConfigResponse:
+    properties:
+      bomb_trajectory_time_max:
+        description: 炸弹轨迹时长最大值，单位毫秒
+        type: integer
+      bomb_trajectory_time_min:
+        description: 炸弹轨迹时长最小值，单位毫秒
+        type: integer
+      bot_reaction_time_max:
+        description: bot 反应时间范围，单位毫秒
+        type: integer
+      bot_reaction_time_min:
+        description: bot 反应时间范围，单位毫秒
+        type: integer
+      round1_duration_max:
+        description: 第一轮最长时长，单位秒
+        type: integer
+      round1_duration_min:
+        description: 第一轮最短时长，单位秒
+        type: integer
+      round2_duration_max:
+        description: 第二轮最大时长，单位秒
+        type: integer
+      round2_duration_min:
+        description: 第二轮最短时长，单位秒
+        type: integer
+    type: object
+  types.GameBombBunnyRequest:
+    properties:
+      id:
+        description: bomb id
+        type: string
+    type: object
+  types.GameBombBunnyResponse:
+    properties:
+      users:
+        description: 对战用户信息列表
+        items:
+          $ref: '#/definitions/models.UserSimple'
+        type: array
+    type: object
+  types.GameBombBunnyResultRequest:
+    properties:
+      id:
+        description: bomb id
+        type: string
+      win:
+        description: 是否获胜
+        type: boolean
+    type: object
+  types.GameBombBunnyResultResponse:
+    type: object
+  types.GameCoinFlipRequest:
+    properties:
+      side:
+        description: 玩家选择的硬币面 1 - 正面, 0 - 反面
+        type: integer
+    type: object
+  types.GameCoinFlipResponse:
+    properties:
+      result:
+        description: 硬币结果 1 - 正面, 0 - 反面
+        type: integer
+      side:
+        description: 玩家选择的硬币面 1 - 正面, 0 - 反面
+        type: integer
+    type: object
+  types.GameHistoryItem:
+    properties:
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      extra:
+        $ref: '#/definitions/models.GameExtra'
+      finish:
+        type: boolean
+      id:
+        type: integer
+      name:
+        type: string
+      owner:
+        $ref: '#/definitions/models.UserSimple'
+      settle:
+        description: |-
+          Settle 游戏结算数据，根据游戏类型(type)返回不同结构:
+          - coin: models.GameCoin (抛硬币)
+          - turntable_single: models.GameTurntableSingle (单人转盘)
+          - turntable: models.GameTurntableV1 (多人转盘)
+          - timberman: models.GameGameTypeTimberman (伐木游戏)
+        type: object
+      status:
+        $ref: '#/definitions/constants.GameStatus'
+      type:
+        $ref: '#/definitions/constants.GameType'
+      user_id:
+        type: string
+      users:
+        items:
+          $ref: '#/definitions/models.UserSimple'
+        type: array
+    type: object
+  types.GameHistoryResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/types.GameHistoryItem'
+        type: array
+      total:
+        type: integer
+    type: object
+  types.GameSummeryResponse:
+    properties:
+      balance:
+        type: number
+    type: object
+  types.StorageUploadResponse:
+    properties:
+      url:
+        description: 文件访问 URL
+        type: string
+    type: object
+  types.User:
+    properties:
+      avatar:
+        description: 头像
+        type: string
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      email:
+        description: 邮箱
+        type: string
+      extra:
+        allOf:
+        - $ref: '#/definitions/models.Extra'
+        description: 额外信息
+      id:
+        type: string
+      invite_code:
+        description: 邀请码 唯一 不可修改
+        type: string
+      invite_total:
+        description: 邀请人数
+        type: integer
+      name:
+        description: 用户名 唯一 可修改
+        type: string
+      new_user:
+        description: 是否为新用户
+        type: boolean
+      nick_name:
+        description: 昵称
+        type: string
+      robot:
+        description: 是否为机器人
+        type: boolean
+      type:
+        allOf:
+        - $ref: '#/definitions/constants.UserType'
+        description: 用户类型
+    type: object
+  types.UserAvatarRequest:
+    properties:
+      avatar:
+        type: string
+    required:
+    - avatar
+    type: object
+  types.UserAvatarResponse:
+    type: object
+  types.UserDeleteRequest:
+    type: object
+  types.UserDeleteResponse:
+    type: object
+  types.UserGetProfileResponse:
+    properties:
+      user:
+        allOf:
+        - $ref: '#/definitions/types.User'
+        description: 用户信息
+    type: object
+  types.UserInviteRequest:
+    properties:
+      invite_code:
+        type: string
+    required:
+    - invite_code
+    type: object
+  types.UserInviteResponse:
+    type: object
+  types.UserLoginRequest:
+    type: object
+  types.UserLoginResponse:
+    properties:
+      first:
+        description: 是否首次登录
+        type: boolean
+      token:
+        description: 自己的 token
+        type: string
+      user:
+        allOf:
+        - $ref: '#/definitions/types.User'
+        description: 用户信息
+    type: object
+  types.UserNameExistRequest:
+    properties:
+      name:
+        type: string
+    required:
+    - name
+    type: object
+  types.UserNameExistResponse:
+    properties:
+      exist:
+        description: 是否存在
+        type: boolean
+    type: object
+  types.UserNameRequest:
+    properties:
+      name:
+        type: string
+    required:
+    - name
+    type: object
+  types.UserNameResponse:
+    properties:
+      exist:
+        description: 是否存在
+        type: boolean
+      recommend:
+        description: 推荐用户名
+        type: string
+    type: object
+  types.UserNickNameRequest:
+    properties:
+      nick_name:
+        type: string
+    required:
+    - nick_name
+    type: object
+  types.UserNickNameResponse:
+    type: object
+  types.UserSearchResponse:
+    properties:
+      users:
+        items:
+          $ref: '#/definitions/models.UserSimple'
+        type: array
+    type: object
+  types.Wallet:
+    properties:
+      address:
+        type: string
+      balances:
+        items:
+          $ref: '#/definitions/types.BalanceItem'
+        type: array
+      can_airdrop:
+        description: 是否可以领取空投
+        type: boolean
+      chain_type:
+        $ref: '#/definitions/constants.ChainType'
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      id:
+        type: integer
+      last_airdrop_at:
+        description: 上一次领取空投时间
+        type: integer
+      total:
+        type: number
+      user_id:
+        type: string
+    type: object
+  types.WalletCreateRequest:
+    properties:
+      chain_type:
+        $ref: '#/definitions/constants.ChainType'
+    required:
+    - chain_type
+    type: object
+  types.WalletCreateResponse:
+    properties:
+      item:
+        $ref: '#/definitions/types.Wallet'
+    type: object
+  types.WalletListResponse:
+    properties:
+      items:
+        $ref: '#/definitions/models.Items'
+      wallets:
+        items:
+          $ref: '#/definitions/types.Wallet'
+        type: array
+    type: object
+host: localhost:12350
+info:
+  contact:
+    name: axing
+  description: 这是jellyfish-core文档，用户端的 BasePath `/api/v1`
+  title: jellyfish doc
+  version: "1.0"
+paths:
+  /activities:
+    get:
+      consumes:
+      - application/json
+      description: 获取活动列表
+      parameters:
+      - description: 游戏类型
+        enum:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        format: int64
+        in: query
+        name: game_type
+        type: integer
+        x-enum-comments:
+          GameTypeBombBunny: 7 - 炸弹兔
+          GameTypeCoin: 4 - 猜硬币游戏
+          GameTypePoker: 5 - 德州扑克
+          GameTypeSanXiao: 1 - 三消游戏
+          GameTypeTimberman: 6 - 伐木游戏
+          GameTypeTurnTable: 2 - 转盘游戏
+          GameTypeTurnTableSingle: 3 - 单人转盘游戏
+          GameTypeUnknown: 0 - 未知类型
+        x-enum-descriptions:
+        - 0 - 未知类型
+        - 1 - 三消游戏
+        - 2 - 转盘游戏
+        - 3 - 单人转盘游戏
+        - 4 - 猜硬币游戏
+        - 5 - 德州扑克
+        - 6 - 伐木游戏
+        - 7 - 炸弹兔
+        x-enum-varnames:
+        - GameTypeUnknown
+        - GameTypeSanXiao
+        - GameTypeTurnTable
+        - GameTypeTurnTableSingle
+        - GameTypeCoin
+        - GameTypePoker
+        - GameTypeTimberman
+        - GameTypeBombBunny
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - description: 活动类型
+        enum:
+        - account-created
+        - wallet-airdrop
+        - game
+        - bomb-create
+        - bomb-grab
+        - auction-bid
+        in: query
+        name: type
+        type: string
+        x-enum-comments:
+          ActivityAccountCreated: 账号创建
+          ActivityTypeAuctionBid: 竞拍活动
+          ActivityTypeBombCreate: 创建炸弹
+          ActivityTypeBombGrab: 炸弹抢夺
+          ActivityTypeGame: 游戏
+          ActivityWalletAirdrop: 钱包空投
+        x-enum-descriptions:
+        - 账号创建
+        - 钱包空投
+        - 游戏
+        - 创建炸弹
+        - 炸弹抢夺
+        - 竞拍活动
+        x-enum-varnames:
+        - ActivityAccountCreated
+        - ActivityWalletAirdrop
+        - ActivityTypeGame
+        - ActivityTypeBombCreate
+        - ActivityTypeBombGrab
+        - ActivityTypeAuctionBid
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.ActivityListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取活动列表
+      tags:
+      - activity
+  /bombs:
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取炸弹详情
+      parameters:
+      - description: 炸弹游戏Hash id
+        in: query
+        name: hash
+        type: string
+      - description: 炸弹游戏ID
+        in: query
+        name: id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.BombGetResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取炸弹信息
+      tags:
+      - bombs
+    post:
+      consumes:
+      - application/json
+      description: 创建炸弹红包
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.BombCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.BombCreateResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建炸弹
+      tags:
+      - bombs
+  /bombs/grab:
+    post:
+      consumes:
+      - application/json
+      description: 参与抢炸弹红包
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.BombGrabRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.BombGrabResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 抢炸弹
+      tags:
+      - bombs
+  /bombs/result:
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取炸弹详情
+      parameters:
+      - description: 炸弹游戏ID
+        in: query
+        name: id
+        required: true
+        type: string
+      - in: query
+        minimum: 0
+        name: page
+        type: integer
+      - in: query
+        name: size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.BombResultResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取炸弹信息
+      tags:
+      - bombs
+  /common/avatar:
+    get:
+      consumes:
+      - application/json
+      description: 获取头像列表
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.CommonAvatarListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取头像列表
+      tags:
+      - common
+  /device/live:
+    post:
+      consumes:
+      - application/json
+      description: 向用户发送 Apple Live Activities 推送通知
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.DevicePushLiveActivitiesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            $ref: '#/definitions/errors.Response'
+      security:
+      - ApiKeyAuth: []
+      summary: 推送 Live Activities
+      tags:
+      - device
+  /device/push:
+    post:
+      consumes:
+      - application/json
+      description: 向用户发送 Apple 锁屏推送通知
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.DevicePushNotificationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            $ref: '#/definitions/errors.Response'
+      security:
+      - ApiKeyAuth: []
+      summary: 推送锁屏通知
+      tags:
+      - device
+  /device/register:
+    post:
+      consumes:
+      - application/json
+      description: 用户设备令牌注册
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.DeviceRegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.DeviceRegisterResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 设备注册
+      tags:
+      - device
+  /game/bombbunny/config:
+    get:
+      consumes:
+      - application/json
+      description: 获取炸弹兔配置
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GameBombBunnyConfigResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取炸弹兔配置
+      tags:
+      - game/bombbunny
+  /game/bombbunny/result:
+    post:
+      consumes:
+      - application/json
+      description: 提交炸弹兔结果
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.GameBombBunnyResultRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GameBombBunnyResultResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 提交炸弹兔结果
+      tags:
+      - game/bombbunny
+  /game/bombbunny/start:
+    post:
+      consumes:
+      - application/json
+      description: 开始炸弹兔游戏
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.GameBombBunnyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GameBombBunnyResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 开始炸弹兔游戏
+      tags:
+      - game/bombbunny
+  /game/coin/flip:
+    post:
+      consumes:
+      - application/json
+      description: 猜硬币
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.GameCoinFlipRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GameCoinFlipResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 猜硬币
+      tags:
+      - game/coin
+  /game/coin/summery:
+    get:
+      consumes:
+      - application/json
+      description: 游戏总结
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GameSummeryResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 游戏总结
+      tags:
+      - game/coin
+  /game/history:
+    get:
+      consumes:
+      - application/json
+      description: 游戏记录
+      parameters:
+      - in: query
+        name: page
+        type: integer
+      - in: query
+        name: size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GameHistoryResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 游戏记录
+      tags:
+      - game
+  /storage/upload:
+    post:
+      consumes:
+      - application/json
+      description: 文件上传
+      parameters:
+      - description: 上传文件
+        in: formData
+        name: file
+        required: true
+        type: file
+      - description: 文件类型 avatar/等
+        in: formData
+        name: type
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.StorageUploadResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 文件上传
+      tags:
+      - storage
+  /users:
+    delete:
+      consumes:
+      - application/json
+      description: 删除用户
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UserDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除用户
+      tags:
+      - users
+  /users/avatar:
+    post:
+      consumes:
+      - application/json
+      description: 修改用户头像
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UserAvatarRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserAvatarResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 修改用户头像
+      tags:
+      - users
+  /users/invite:
+    post:
+      consumes:
+      - application/json
+      description: 绑定邀请关系
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UserInviteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserInviteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 绑定邀请关系
+      tags:
+      - users
+  /users/login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UserLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserLoginResponse'
+              type: object
+      summary: 用户登录
+      tags:
+      - users
+  /users/name:
+    post:
+      consumes:
+      - application/json
+      description: 修改handle id
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UserNameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserNameResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 修改handle id
+      tags:
+      - users
+  /users/name/exist:
+    post:
+      consumes:
+      - application/json
+      description: handle id是否存在
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UserNameExistRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserNameExistResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: handle id是否存在
+      tags:
+      - users
+  /users/nickname:
+    post:
+      consumes:
+      - application/json
+      description: 修改用户昵称
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.UserNickNameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserNickNameResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 修改用户昵称
+      tags:
+      - users
+  /users/profile:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户信息
+      parameters:
+      - description: 查别人的资料时需要传用户名
+        in: query
+        name: name
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserGetProfileResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取用户信息
+      tags:
+      - users
+  /users/search:
+    get:
+      consumes:
+      - application/json
+      description: 精确搜索用户
+      parameters:
+      - in: query
+        name: keyword
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.UserSearchResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 精确搜索用户
+      tags:
+      - users
+  /wallets:
+    get:
+      consumes:
+      - application/json
+      description: 钱包列表
+      parameters:
+      - enum:
+        - ethereum
+        - sepolia
+        - megaeth
+        - base
+        - megaeth
+        in: query
+        name: chain_type
+        type: string
+        x-enum-varnames:
+        - ChainTypeEthereum
+        - ChainTypeSepolia
+        - ChainTypeMegaeth
+        - ChainTypeBase
+        - ChainTypeDefault
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.WalletListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 钱包列表
+      tags:
+      - wallet
+    post:
+      consumes:
+      - application/json
+      description: 钱包创建
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.WalletCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.WalletCreateResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 钱包创建
+      tags:
+      - wallet
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

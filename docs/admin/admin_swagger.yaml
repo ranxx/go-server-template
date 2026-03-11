@@ -1,0 +1,1833 @@
+basePath: /admin/api/v1
+definitions:
+  errors.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      message:
+        type: string
+    type: object
+  models.Extra:
+    additionalProperties: {}
+    type: object
+  models.GameExtra:
+    properties:
+      match:
+        description: 是否为匹配模式
+        type: boolean
+    type: object
+  models.Item:
+    properties:
+      created_at:
+        description: 创建时间
+        type: integer
+      expired_at:
+        description: 过期时间
+        type: integer
+      id:
+        description: 道具id
+        type: integer
+      total:
+        description: 数量
+        type: number
+    type: object
+  models.Items:
+    additionalProperties:
+      items:
+        $ref: '#/definitions/models.Item'
+      type: array
+    type: object
+  models.UserSimple:
+    properties:
+      avatar:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  types.Activity:
+    properties:
+      balance:
+        description: 金额（如果有）
+        type: number
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      game_type:
+        description: 游戏类型（如果有）
+        type: integer
+      id:
+        description: 活动ID
+        type: integer
+      item_id:
+        description: 物品ID
+        type: integer
+      score:
+        description: 积分（如果有）
+        type: integer
+      type:
+        description: 活动类型
+        type: string
+      user_id:
+        description: 用户ID
+        type: string
+    type: object
+  types.AdminActivityDeleteRequest:
+    properties:
+      ids:
+        description: 活动ID列表
+        items:
+          type: integer
+        type: array
+    required:
+    - ids
+    type: object
+  types.AdminActivityDeleteResponse:
+    type: object
+  types.AdminActivityListResponse:
+    properties:
+      items:
+        description: 活动列表
+        items:
+          $ref: '#/definitions/types.Activity'
+        type: array
+      total:
+        description: 总记录数
+        type: integer
+    type: object
+  types.AdminBombDeleteRequest:
+    properties:
+      ids:
+        description: 炸弹ID列表
+        items:
+          type: string
+        type: array
+    required:
+    - ids
+    type: object
+  types.AdminBombDeleteResponse:
+    type: object
+  types.AdminBombGrabDeleteRequest:
+    properties:
+      ids:
+        description: 抢炸弹记录ID列表
+        items:
+          type: string
+        type: array
+    required:
+    - ids
+    type: object
+  types.AdminBombGrabDeleteResponse:
+    type: object
+  types.AdminBombGrabResponse:
+    properties:
+      items:
+        description: 列表
+        items:
+          $ref: '#/definitions/types.BombResultItem'
+        type: array
+      total:
+        description: 总数
+        type: integer
+    type: object
+  types.AdminBombListResponse:
+    properties:
+      items:
+        description: 列表
+        items:
+          $ref: '#/definitions/types.Bomb'
+        type: array
+      total:
+        description: 总数
+        type: integer
+    type: object
+  types.AdminGameHistoryDeleteRequest:
+    properties:
+      ids:
+        description: 游戏历史ID列表
+        items:
+          type: integer
+        type: array
+    required:
+    - ids
+    type: object
+  types.AdminGameHistoryDeleteResponse:
+    type: object
+  types.AdminGameHistoryListResponse:
+    properties:
+      items:
+        description: 列表
+        items:
+          $ref: '#/definitions/types.GameHistoryItem'
+        type: array
+      total:
+        description: 总数
+        type: integer
+    type: object
+  types.AdminInviteDeleteRequest:
+    properties:
+      ids:
+        description: 邀请ID列表
+        items:
+          type: integer
+        type: array
+    required:
+    - ids
+    type: object
+  types.AdminInviteDeleteResponse:
+    type: object
+  types.AdminInviteListResponse:
+    properties:
+      items:
+        description: 列表
+        items:
+          $ref: '#/definitions/types.Invite'
+        type: array
+      total:
+        description: 总数
+        type: integer
+    type: object
+  types.AdminInviteUpdateRequest:
+    properties:
+      id:
+        description: 邀请ID
+        type: integer
+      invite_code:
+        description: 邀请码
+        type: string
+      invited_user_id:
+        description: 被邀请用户ID
+        type: string
+    required:
+    - id
+    type: object
+  types.AdminInviteUpdateResponse:
+    type: object
+  types.AdminUserDeleteRequest:
+    properties:
+      ids:
+        description: 用户ID列表
+        items:
+          type: string
+        type: array
+    required:
+    - ids
+    type: object
+  types.AdminUserDeleteResponse:
+    type: object
+  types.AdminUserListResponse:
+    properties:
+      items:
+        description: 用户列表
+        items:
+          $ref: '#/definitions/types.User'
+        type: array
+      total:
+        description: 总数
+        type: integer
+    type: object
+  types.AdminUserLoginRequest:
+    properties:
+      password:
+        description: 密码
+        type: string
+      username:
+        description: 用户名
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  types.AdminUserLoginResponse:
+    properties:
+      token:
+        description: 自己的 token
+        type: string
+      user:
+        allOf:
+        - $ref: '#/definitions/types.User'
+        description: 用户信息
+    type: object
+  types.AdminUserUpdateRequest:
+    properties:
+      apple_activity_token:
+        description: Apple Live Activities 令牌
+        type: string
+      apple_bundle_id:
+        description: Apple Bundle ID
+        type: string
+      apple_device_token:
+        description: Apple 设备令牌
+        type: string
+      avatar:
+        description: 头像
+        type: string
+      bid_ticket:
+        description: 出价券数量
+        type: integer
+      ca_code:
+        description: CA 代码
+        type: string
+      frozen_promo_balance:
+        description: 冻结促销余额
+        type: number
+      id:
+        description: 用户ID
+        type: string
+      invite_code:
+        description: 邀请码
+        type: string
+      items:
+        allOf:
+        - $ref: '#/definitions/models.Items'
+        description: 道具列表
+      name:
+        description: 用户名
+        type: string
+      nick_name:
+        description: 昵称
+        type: string
+      olive_member_id:
+        description: Olive Member ID
+        type: string
+      privy_id:
+        description: Privy ID
+        type: string
+      promo_balance:
+        description: 促销余额
+        type: number
+      pwd:
+        description: 密码
+        type: string
+      robot:
+        description: 是否为机器人
+        type: boolean
+      store_credit:
+        description: 商店积分
+        type: number
+      type:
+        description: 用户类型
+        type: integer
+    required:
+    - id
+    type: object
+  types.AdminUserUpdateResponse:
+    type: object
+  types.AdminVersionCreateRequest:
+    properties:
+      build:
+        description: 构建号，如 100
+        type: integer
+      internal:
+        description: 内部版本不对外发布 并且会忽略build
+        type: boolean
+      invalid:
+        description: 失效版本不再使用
+        type: boolean
+      publish:
+        description: 发布版本才会提示用户更新
+        type: boolean
+      skip:
+        description: 跳过版本不会提示用户更新
+        type: boolean
+      version:
+        description: 版本号，如 1.0.0
+        type: string
+    required:
+    - build
+    - version
+    type: object
+  types.AdminVersionCreateResponse:
+    type: object
+  types.AdminVersionDeleteRequest:
+    properties:
+      ids:
+        description: 版本ID列表
+        items:
+          type: integer
+        type: array
+    required:
+    - ids
+    type: object
+  types.AdminVersionDeleteResponse:
+    type: object
+  types.AdminVersionListResponse:
+    properties:
+      items:
+        description: 列表
+        items:
+          $ref: '#/definitions/types.Version'
+        type: array
+      total:
+        description: 总数
+        type: integer
+    type: object
+  types.AdminVersionUpdateRequest:
+    properties:
+      build:
+        description: 构建号，如 100
+        type: integer
+      id:
+        description: 版本ID
+        type: integer
+      internal:
+        description: 内部版本不对外发布 并且会忽略build
+        type: boolean
+      invalid:
+        description: 失效版本不再使用
+        type: boolean
+      publish:
+        description: 发布版本才会提示用户更新
+        type: boolean
+      skip:
+        description: 跳过版本不会提示用户更新
+        type: boolean
+      version:
+        description: 版本号，如 1.0.0
+        type: string
+    required:
+    - id
+    type: object
+  types.AdminVersionUpdateResponse:
+    type: object
+  types.AdminWalletAirdropRequest:
+    properties:
+      chain_type:
+        description: ethereum, megaeth
+        type: string
+      coin_type:
+        description: USDM
+        type: string
+      id:
+        description: 钱包ID列表
+        type: integer
+    required:
+    - chain_type
+    - coin_type
+    - id
+    type: object
+  types.AdminWalletAirdropResponse:
+    type: object
+  types.AdminWalletDeleteRequest:
+    properties:
+      ids:
+        description: 钱包ID列表
+        items:
+          type: integer
+        type: array
+    required:
+    - ids
+    type: object
+  types.AdminWalletDeleteResponse:
+    type: object
+  types.AdminWalletListResponse:
+    properties:
+      items:
+        description: 列表
+        items:
+          $ref: '#/definitions/types.Wallet'
+        type: array
+      total:
+        description: 总数
+        type: integer
+    type: object
+  types.BalanceItem:
+    properties:
+      asset:
+        description: coin type
+        type: string
+      chain:
+        type: string
+      display_values:
+        additionalProperties:
+          type: number
+        type: object
+    type: object
+  types.Bomb:
+    properties:
+      activity_id:
+        type: integer
+      amount:
+        type: number
+      chain_type:
+        type: string
+      coin_type:
+        type: string
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      game_type:
+        type: integer
+      grab:
+        description: 已抢人数
+        type: integer
+      hash_id:
+        type: string
+      id:
+        type: string
+      link:
+        type: string
+      pay:
+        type: number
+      pay_type:
+        description: 支付类型
+        type: integer
+      total:
+        type: integer
+      tx_id:
+        type: string
+      user:
+        allOf:
+        - $ref: '#/definitions/models.UserSimple'
+        description: 发布者信息
+      user_id:
+        type: string
+    type: object
+  types.BombActivity:
+    properties:
+      amount:
+        description: 每个炸弹的金额
+        type: integer
+      enabled:
+        description: 是否启用
+        type: boolean
+      end_at:
+        description: 活动结束时间 单位秒级时间戳
+        type: integer
+      id:
+        description: ID
+        type: integer
+      interval_seconds:
+        description: 间隔秒数，根据Period是纯数字时计算得出
+        type: integer
+      limit:
+        description: 每个用户每天领取次数限制 0表示不限制
+        type: integer
+      name:
+        description: 活动名称
+        type: string
+      period:
+        description: 可填crontab格式，也可以填IntervalSeconds 二选一
+        type: string
+      start_at:
+        description: 活动开始时间 单位秒级时间戳
+        type: integer
+      total:
+        description: 每次送的数量
+        type: integer
+      user_ids:
+        description: 用户ID列表
+        items:
+          type: string
+        type: array
+    type: object
+  types.BombActivityCreateRequest:
+    properties:
+      amount:
+        description: 每个炸弹的金额
+        type: integer
+      enabled:
+        description: 是否启用
+        type: boolean
+      end_at:
+        description: 活动结束时间 单位秒级时间戳
+        type: integer
+      limit:
+        description: 每个炸弹允许多少人领取 默认1
+        type: integer
+      name:
+        description: 活动名称
+        type: string
+      period:
+        description: 可填crontab格式，也可以填IntervalSeconds 二选一
+        type: string
+      start_at:
+        description: 活动开始时间 单位秒级时间戳
+        type: integer
+      total:
+        description: 每次送的数量 默认3
+        type: integer
+      user_ids:
+        description: 用户ID列表
+        items:
+          type: string
+        type: array
+    required:
+    - amount
+    - end_at
+    - limit
+    - name
+    - period
+    - start_at
+    - total
+    type: object
+  types.BombActivityDeleteRequest:
+    properties:
+      ids:
+        items:
+          type: integer
+        type: array
+    type: object
+  types.BombActivityListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/types.BombActivity'
+        type: array
+      total:
+        type: integer
+    type: object
+  types.BombActivityUpdateRequest:
+    properties:
+      amount:
+        description: 每个炸弹的金额
+        type: integer
+      enabled:
+        description: 是否启用
+        type: boolean
+      end_at:
+        description: 活动结束时间 单位秒级时间戳
+        type: integer
+      interval_seconds:
+        description: 间隔秒数，根据Period是纯数字时计算得出
+        type: integer
+      limit:
+        description: 每个用户每天领取次数限制 默认1
+        type: integer
+      name:
+        description: 活动名称
+        type: string
+      period:
+        description: 可填crontab格式，也可以填IntervalSeconds 二选一
+        type: string
+      start_at:
+        description: 活动开始时间 单位秒级时间戳
+        type: integer
+      total:
+        description: 每次送的数量 默认3
+        type: integer
+      user_ids:
+        description: 用户ID列表
+        items:
+          type: string
+        type: array
+    type: object
+  types.BombResultItem:
+    properties:
+      amount:
+        description: 玩家获得金额，未中奖为0
+        type: number
+      bomb_id:
+        type: string
+      created_at:
+        description: 参与时间戳
+        type: integer
+      id:
+        type: string
+      user:
+        $ref: '#/definitions/models.UserSimple'
+      user_id:
+        type: string
+      win:
+        description: 是否赢得炸弹
+        type: boolean
+    type: object
+  types.GameHistoryItem:
+    properties:
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      extra:
+        $ref: '#/definitions/models.GameExtra'
+      finish:
+        type: boolean
+      id:
+        type: integer
+      name:
+        type: string
+      owner:
+        $ref: '#/definitions/models.UserSimple'
+      settle:
+        description: |-
+          Settle 游戏结算数据，根据游戏类型(type)返回不同结构:
+          - coin: models.GameCoin (抛硬币)
+          - turntable_single: models.GameTurntableSingle (单人转盘)
+          - turntable: models.GameTurntableV1 (多人转盘)
+          - timberman: models.GameGameTypeTimberman (伐木游戏)
+        type: object
+      status:
+        type: integer
+      type:
+        type: integer
+      user_id:
+        type: string
+      users:
+        items:
+          $ref: '#/definitions/models.UserSimple'
+        type: array
+    type: object
+  types.Invite:
+    properties:
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      id:
+        type: integer
+      invite_code:
+        description: 邀请码
+        type: string
+      invited_user_id:
+        description: 被邀请用户ID
+        type: string
+      user_id:
+        type: string
+    type: object
+  types.Setting:
+    properties:
+      new_user_days:
+        description: 注册后X天为新用户
+        type: integer
+    type: object
+  types.SettingNewUserDaysRequest:
+    properties:
+      new_user_days:
+        description: 注册后X天为新用户
+        type: integer
+    type: object
+  types.SettingNewUserDaysResponse:
+    type: object
+  types.SettingResponse:
+    properties:
+      setting:
+        allOf:
+        - $ref: '#/definitions/types.Setting'
+        description: 设置
+    type: object
+  types.User:
+    properties:
+      avatar:
+        description: 头像
+        type: string
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      email:
+        description: 邮箱
+        type: string
+      extra:
+        allOf:
+        - $ref: '#/definitions/models.Extra'
+        description: 额外信息
+      id:
+        type: string
+      invite_code:
+        description: 邀请码 唯一 不可修改
+        type: string
+      invite_total:
+        description: 邀请人数
+        type: integer
+      name:
+        description: 用户名 唯一 可修改
+        type: string
+      new_user:
+        description: 是否为新用户
+        type: boolean
+      nick_name:
+        description: 昵称
+        type: string
+      robot:
+        description: 是否为机器人
+        type: boolean
+      type:
+        description: 用户类型
+        type: integer
+    type: object
+  types.Version:
+    properties:
+      build:
+        description: 构建号，如 100
+        type: integer
+      created_at:
+        description: 创建时间
+        type: integer
+      id:
+        description: ID
+        type: integer
+      internal:
+        description: 内部版本不对外发布
+        type: boolean
+      invalid:
+        description: 失效版本不再使用
+        type: boolean
+      publish:
+        description: 发布版本才会提示用户更新
+        type: boolean
+      skip:
+        description: 跳过版本不会提示用户更新
+        type: boolean
+      version:
+        description: 版本号，如 1.0.0
+        type: string
+    type: object
+  types.Wallet:
+    properties:
+      address:
+        type: string
+      balances:
+        items:
+          $ref: '#/definitions/types.BalanceItem'
+        type: array
+      can_airdrop:
+        description: 是否可以领取空投
+        type: boolean
+      chain_type:
+        type: string
+      created_at:
+        description: 创建时间 Unix 时间戳（秒）
+        type: integer
+      id:
+        type: integer
+      last_airdrop_at:
+        description: 上一次领取空投时间
+        type: integer
+      total:
+        type: number
+      user_id:
+        type: string
+    type: object
+host: localhost:12350
+info:
+  contact:
+    name: axing
+  description: 这是jellyfish-core文档，后台管理端的 BasePath `/admin/api/v1`
+  title: jellyfish admin doc
+  version: "1.0"
+paths:
+  /activities:
+    delete:
+      consumes:
+      - application/json
+      description: 删除活动
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminActivityDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminActivityDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除活动
+      tags:
+      - activity
+    get:
+      consumes:
+      - application/json
+      description: 活动列表
+      parameters:
+      - collectionFormat: csv
+        description: 游戏类型列表
+        in: query
+        items:
+          type: integer
+        name: game_types
+        type: array
+      - collectionFormat: csv
+        description: 余额类型列表
+        in: query
+        items:
+          type: integer
+        name: item_ids
+        type: array
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - collectionFormat: csv
+        description: 活动类型列表
+        in: query
+        items:
+          type: string
+        name: types
+        type: array
+      - collectionFormat: csv
+        description: 用户ID 列表
+        in: query
+        items:
+          type: string
+        name: user_ids
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminActivityListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 活动列表
+      tags:
+      - activity
+  /bombs:
+    delete:
+      consumes:
+      - application/json
+      description: 删除炸弹
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminBombDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminBombDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除炸弹
+      tags:
+      - bomb
+    get:
+      consumes:
+      - application/json
+      description: 炸弹列表
+      parameters:
+      - description: 活动ID
+        in: query
+        name: activity_id
+        type: integer
+      - description: 游戏类型
+        in: query
+        name: game_type
+        type: integer
+      - description: 炸弹 Hash ID
+        in: query
+        name: hash_id
+        type: string
+      - description: 关键词搜索
+        in: query
+        name: keyword
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - description: 支付类型
+        in: query
+        name: pay_type
+        type: integer
+      - collectionFormat: csv
+        description: 用户ID 列表
+        in: query
+        items:
+          type: string
+        name: user_ids
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminBombListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 炸弹列表
+      tags:
+      - bomb
+  /bombs/activities:
+    delete:
+      consumes:
+      - application/json
+      description: 删除炸弹活动
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.BombActivityDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  type: string
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除炸弹活动
+      tags:
+      - bomb-activity
+    get:
+      consumes:
+      - application/json
+      description: 炸弹活动列表
+      parameters:
+      - collectionFormat: csv
+        description: id 列表
+        in: query
+        items:
+          type: string
+        name: ids
+        type: array
+      - in: query
+        name: keyword
+        type: string
+      - in: query
+        name: page
+        type: integer
+      - in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.BombActivityListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 炸弹活动列表
+      tags:
+      - bomb-activity
+    post:
+      consumes:
+      - application/json
+      description: 创建炸弹活动
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.BombActivityCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  type: string
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建炸弹活动
+      tags:
+      - bomb-activity
+  /bombs/activities/{id}:
+    put:
+      consumes:
+      - application/json
+      description: 更新炸弹活动
+      parameters:
+      - description: 活动ID
+        format: int64
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.BombActivityUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  type: string
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新炸弹活动
+      tags:
+      - bomb-activity
+  /bombs/grabs:
+    delete:
+      consumes:
+      - application/json
+      description: 删除抢炸弹记录
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminBombGrabDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminBombGrabDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除抢炸弹记录
+      tags:
+      - bomb
+    get:
+      consumes:
+      - application/json
+      description: 抢炸弹列表
+      parameters:
+      - collectionFormat: csv
+        description: 炸弹ID 列表
+        in: query
+        items:
+          type: string
+        name: bomb_ids
+        type: array
+      - description: 关键词搜索
+        in: query
+        name: keyword
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - collectionFormat: csv
+        description: 用户ID 列表
+        in: query
+        items:
+          type: string
+        name: user_ids
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminBombGrabResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 抢炸弹列表
+      tags:
+      - bomb
+  /games/history:
+    delete:
+      consumes:
+      - application/json
+      description: 删除游戏历史
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminGameHistoryDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminGameHistoryDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除游戏历史
+      tags:
+      - game
+    get:
+      consumes:
+      - application/json
+      description: |-
+        游戏历史列表。返回数据中 settle 字段根据游戏类型(type)返回不同结构：
+
+        **coin (抛硬币)** - models.GameCoin:
+        - select: int64 (选择方式 1:正 0:反)
+        - result: int64 (结果 1:正 0:反)
+        - win: bool (是否赢)
+        - amount: decimal (金额)
+
+        **turntable_single (单人转盘)** - models.GameTurntableSingle:
+        - select: decimal (选择金额)
+        - success_rate: int64 (成功率)
+        - result: bool (结果)
+
+        **turntable (多人转盘)** - models.GameTurntableV1:
+        - winers: []string (赢家用户ID列表)
+        - loser: string (输家用户ID)
+        - loser_amount: decimal (输家支付金额)
+
+        **timberman (伐木游戏)** - models.GameGameTypeTimberman:
+        - match: bool (是否为匹配模式)
+        - ranks: []object (排名列表，每个元素包含以下字段)
+        - user_id: string (用户ID)
+        - score: int64 (分数)
+        - finish: int64 (完成时间,秒)
+        - total_amount: decimal (赢得金额)
+        - split_amount: decimal (支付金额)
+      parameters:
+      - description: 关键词搜索
+        in: query
+        name: keyword
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - description: 游戏类型
+        in: query
+        name: type
+        type: integer
+      - collectionFormat: csv
+        description: 用户ID 列表
+        in: query
+        items:
+          type: string
+        name: user_ids
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回，其中 items[].settle 参考上述不同游戏类型的结构定义
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminGameHistoryListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 游戏历史列表
+      tags:
+      - game
+  /invites:
+    delete:
+      consumes:
+      - application/json
+      description: 删除邀请
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminInviteDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminInviteDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除邀请
+      tags:
+      - invite
+    get:
+      consumes:
+      - application/json
+      description: 邀请列表
+      parameters:
+      - description: 邀请码搜索
+        in: query
+        name: invite_code
+        type: string
+      - description: 被邀请用户ID搜索
+        in: query
+        name: invited_user_id
+        type: string
+      - description: 关键词搜索
+        in: query
+        name: keyword
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - collectionFormat: csv
+        description: 用户ID 列表
+        in: query
+        items:
+          type: string
+        name: user_ids
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminInviteListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 邀请列表
+      tags:
+      - invite
+    put:
+      consumes:
+      - application/json
+      description: 更新邀请
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminInviteUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminInviteUpdateResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新邀请
+      tags:
+      - invite
+  /settings:
+    get:
+      consumes:
+      - application/json
+      description: 获取设置
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.SettingResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取设置
+      tags:
+      - settings
+  /settings/new_user_days:
+    put:
+      consumes:
+      - application/json
+      description: 更新新用户天数设置
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.SettingNewUserDaysRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.SettingNewUserDaysResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新新用户天数设置
+      tags:
+      - settings
+  /users:
+    delete:
+      consumes:
+      - application/json
+      description: 删除用户
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminUserDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminUserDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除用户
+      tags:
+      - users
+    get:
+      consumes:
+      - application/json
+      description: 用户列表
+      parameters:
+      - description: 关键词搜索
+        in: query
+        name: keyword
+        type: string
+      - description: 用户名
+        in: query
+        name: name
+        type: string
+      - description: Olive 会员ID
+        in: query
+        name: olive_member_id
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - description: Privy ID
+        in: query
+        name: privy_id
+        type: string
+      - description: 用户类型
+        in: query
+        name: type
+        type: integer
+      - collectionFormat: csv
+        description: 用户ID 列表
+        in: query
+        items:
+          type: string
+        name: user_ids
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminUserListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 用户列表
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: 更新用户
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminUserUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminUserUpdateResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新用户
+      tags:
+      - users
+  /users/login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminUserLoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminUserLoginResponse'
+              type: object
+      summary: 用户登录
+      tags:
+      - users
+  /versions:
+    delete:
+      consumes:
+      - application/json
+      description: 删除版本
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminVersionDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminVersionDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除版本
+      tags:
+      - version
+    get:
+      consumes:
+      - application/json
+      description: 版本列表
+      parameters:
+      - description: 是否为内部版本
+        in: query
+        name: internal
+        type: boolean
+      - description: 是否失效
+        in: query
+        name: invalid
+        type: boolean
+      - description: 关键词搜索
+        in: query
+        name: keyword
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - description: 是否发布
+        in: query
+        name: publish
+        type: boolean
+      - description: 是否跳过
+        in: query
+        name: skip
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminVersionListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 版本列表
+      tags:
+      - version
+    post:
+      consumes:
+      - application/json
+      description: 创建版本
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminVersionCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminVersionCreateResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建版本
+      tags:
+      - version
+    put:
+      consumes:
+      - application/json
+      description: 更新版本
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminVersionUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminVersionUpdateResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新版本
+      tags:
+      - version
+  /wallets:
+    delete:
+      consumes:
+      - application/json
+      description: 删除钱包
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminWalletDeleteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminWalletDeleteResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除钱包
+      tags:
+      - wallet
+    get:
+      consumes:
+      - application/json
+      description: 钱包列表
+      parameters:
+      - description: 钱包地址
+        in: query
+        name: address
+        type: string
+      - description: 链类型
+        in: query
+        name: chain_type
+        type: string
+      - description: 关键词搜索
+        in: query
+        name: keyword
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - collectionFormat: csv
+        description: 用户ID 列表
+        in: query
+        items:
+          type: string
+        name: user_ids
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminWalletListResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 钱包列表
+      tags:
+      - wallet
+  /wallets/airdrop:
+    post:
+      consumes:
+      - application/json
+      description: 钱包空投
+      parameters:
+      - description: 请求参数
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/types.AdminWalletAirdropRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功返回
+          schema:
+            allOf:
+            - $ref: '#/definitions/errors.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.AdminWalletAirdropResponse'
+              type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 钱包空投
+      tags:
+      - wallet
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

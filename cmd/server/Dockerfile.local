@@ -1,0 +1,29 @@
+FROM ubuntu:24.04
+
+# 设置时区
+ENV TZ=Asia/Shanghai
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+
+# 使用阿里云镜像加速
+RUN sed -i 's/archive.ubuntu.com/mirrors.aliyun.com/g' /etc/apt/sources.list.d/ubuntu.sources \
+    && sed -i 's/security.ubuntu.com/mirrors.aliyun.com/g' /etc/apt/sources.list.d/ubuntu.sources
+
+# 安装 librsvg 用于 SVG 渲染
+# Ubuntu 官方仓库提供 librsvg2-bin 包（包含 rsvg-convert 命令）
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends librsvg2-bin \
+    && rm -rf /var/lib/apt/lists/* \
+    && rsvg-convert --version
+
+WORKDIR /app
+
+COPY starter starter
+COPY template template
+
+RUN chmod +x /app/starter
+
+EXPOSE 12350
+
+ENTRYPOINT ["/app/starter"]
+
+CMD ["--config=/app/config/config.yaml"]

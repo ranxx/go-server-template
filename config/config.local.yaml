@@ -1,0 +1,87 @@
+addr: ":12350"
+
+game:
+    address: ":12351"
+
+jwt:
+    token: "fgthe3wtwvc6e7438wnyil43at"
+    expired: 5184000
+
+docs:
+    host: localhost:12350
+
+mysql:
+    dsn: root:root@tcp(127.0.0.1:13306)/Template?charset=utf8&parseTime=True&loc=Local
+
+redis:
+    host: 127.0.0.1:6379
+    pwd: 
+    db: 
+
+static:
+    dir: ./
+
+apple:
+    p8_key: |
+        -----BEGIN PRIVATE KEY-----
+        MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgncwl4sykfFRW+PRC
+        kRke845Dq7Yig4IDevfYdWjrjTGgCgYIKoZIzj0DAQehRANCAAS1k6qJAcoUj6SO
+        PavoffIYb9l4+CKMrPnlim7kSchtCOxvZlotdQQNek0/9HGzQw2OFC4Y39O4swpA
+        zpUsxfOr
+        -----END PRIVATE KEY-----
+    key_id: 342CL3TVAM
+    team_id: 37GW5SAQGS
+    bundle_id: template
+    testflight_url: 
+    testflight_url_vc: 
+
+megaeth:
+    enable: false
+    rpc_url: https://carrot.megaeth.com/rpc
+    private_key: private_key
+    token_address: 0x47Ed67b9d124E8e34750429156740E19a887585b
+    manager_address: 0x28cB454fd30adc099A71a50127B716d12fd079B3
+    chain_id: 6343
+    admin: 0x2602d24d43aecee20dd89f8343b79ce7d115753e
+
+tokens:
+    - chain_type: megaeth
+      address: 0xFAfDdbb3FC7688494971a79cc65DCa3EF82079E7
+      admin: 0x2602d24d43aecee20dd89f8343b79ce7d115753e
+      symbol: USDM
+      decimals: 18
+      airdrop: 100
+      airdrop_interval: 43200  # 12小时领取一次
+    - chain_type: ethereum
+      address: 0x47Ed67b9d124E8e34750429156740E19a887585b
+      admin: 0x2602d24d43aecee20dd89f8343b79ce7d115753e
+      symbol: USDT
+      decimals: 18
+      airdrop: 100
+      airdrop_interval: 43200  # 12小时领取一次
+    - chain_type: base
+      address: 0x47Ed67b9d124E8e34750429156740E19a887585b
+      admin: 0x2602d24d43aecee20dd89f8343b79ce7d115753e
+      symbol: USDC
+      decimals: 18
+      airdrop: 100
+      airdrop_interval: 43200  # 12小时领取一次
+
+s3:
+    avatar_url: avatar_url
+    bomb_url: bomb_url
+    bomb_key: bomb_key
+    endpoint: endpoint
+    region: region
+    bucket: bucket
+    access_key_id: access_key_id
+    secret_access_key: secret_access_key
+
+registration:
+    bid_ticket: 100
+    promo_balance: 100
+    store_credit: 100
+    eth: 0.01
+
+bomb:
+    share_host: bomb_share_host
